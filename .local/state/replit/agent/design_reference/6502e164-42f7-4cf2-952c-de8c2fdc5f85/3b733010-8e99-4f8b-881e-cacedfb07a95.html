@@ -1,0 +1,734 @@
+<html lang="en" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TodoList - Simple Task Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                    chart: {
+                        "1": "var(--chart-1)",
+                        "2": "var(--chart-2)",
+                        "3": "var(--chart-3)",
+                        "4": "var(--chart-4)",
+                        "5": "var(--chart-5)",
+                    }
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                    serif: ["var(--font-serif)"],
+                    mono: ["var(--font-mono)"],
+                }
+            },
+        }
+    };
+    </script>
+    
+    <style>
+        :root {
+            --card: hsl(47.14, 87.5%, 96.86%);
+            --ring: hsl(39.27, 43.31%, 24.9%);
+            --input: hsl(44.21, 26.76%, 86.08%);
+            --muted: hsl(38.4, 60.98%, 91.96%);
+            --accent: hsl(74.4, 39.68%, 87.65%);
+            --border: hsl(44.21, 26.76%, 86.08%);
+            --radius: 0.875rem;
+            --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --chart-1: hsl(203.8863 88.2845% 53.1373%);
+            --chart-2: hsl(159.7826 100% 36.0784%);
+            --chart-3: hsl(42.0290 92.8251% 56.2745%);
+            --chart-4: hsl(147.1429 78.5047% 41.9608%);
+            --chart-5: hsl(341.4894 75.2000% 50.9804%);
+            --popover: hsl(0 0% 100%);
+            --primary: hsl(38.23, 87.6%, 74.71%);
+            --sidebar: hsl(180 6.6667% 97.0588%);
+            --spacing: 0.25rem;
+            --font-mono: 'Space Grotesk', sans-serif;
+            --font-sans: 'Lora', serif;
+            --secondary: hsl(39.27, 43.31%, 24.9%);
+            --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --background: hsl(45, 100%, 96.86%);
+            --font-serif: 'Geist', sans-serif;
+            --foreground: hsl(38.18, 53.23%, 24.31%);
+            --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --destructive: hsl(0.49, 54.19%, 55.49%);
+            --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+            --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+            --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+            --card-foreground: hsl(210 25% 7.8431%);
+            --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
+            --tracking-normal: 0em;
+            --muted-foreground: hsl(38.18, 53.23%, 24.31%);
+            --accent-foreground: hsl(91.43, 10.55%, 39.02%);
+            --popover-foreground: hsl(210 25% 7.8431%);
+            --primary-foreground: hsl(39.27, 43.31%, 24.9%);
+            --sidebar-foreground: hsl(210 25% 7.8431%);
+            --secondary-foreground: hsl(39.75, 86.96%, 81.96%);
+            --destructive-foreground: hsl(0 0% 100%);
+            --sidebar-accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+            --sidebar-primary-foreground: hsl(0 0% 100%);
+        }
+
+        .dark {
+            --card: hsl(228 9.8039% 10%);
+            --ring: hsl(202.8169 89.1213% 53.1373%);
+            --input: hsl(207.6923 27.6596% 18.4314%);
+            --muted: hsl(0 0% 9.4118%);
+            --accent: hsl(205.7143 70% 7.8431%);
+            --border: hsl(210 5.2632% 14.9020%);
+            --radius: 1.3rem;
+            --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --chart-1: hsl(203.8863 88.2845% 53.1373%);
+            --chart-2: hsl(159.7826 100% 36.0784%);
+            --chart-3: hsl(42.0290 92.8251% 56.2745%);
+            --chart-4: hsl(147.1429 78.5047% 41.9608%);
+            --chart-5: hsl(341.4894 75.2000% 50.9804%);
+            --popover: hsl(0 0% 0%);
+            --primary: hsl(203.7736 87.6033% 52.5490%);
+            --sidebar: hsl(228 9.8039% 10%);
+            --spacing: 0.25rem;
+            --font-mono: Menlo, monospace;
+            --font-sans: Open Sans, sans-serif;
+            --secondary: hsl(195.0000 15.3846% 94.9020%);
+            --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --background: hsl(0 0% 0%);
+            --font-serif: Georgia, serif;
+            --foreground: hsl(200 6.6667% 91.1765%);
+            --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+            --destructive: hsl(356.3033 90.5579% 54.3137%);
+            --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+            --sidebar-accent: hsl(205.7143 70% 7.8431%);
+            --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+            --card-foreground: hsl(0 0% 85.0980%);
+            --sidebar-primary: hsl(202.8169 89.1213% 53.1373%);
+            --tracking-normal: 0em;
+            --muted-foreground: hsl(210 3.3898% 46.2745%);
+            --accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+            --popover-foreground: hsl(200 6.6667% 91.1765%);
+            --primary-foreground: hsl(0 0% 100%);
+            --sidebar-foreground: hsl(0 0% 85.0980%);
+            --secondary-foreground: hsl(210 25% 7.8431%);
+            --destructive-foreground: hsl(0 0% 100%);
+            --sidebar-accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+            --sidebar-primary-foreground: hsl(0 0% 100%);
+        }
+
+        * {
+            border-color: hsl(var(--border));
+        }
+
+        body {
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+            font-feature-settings: "rlig" 1, "calt" 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans antialiased min-h-screen">
+    <!-- @COMPONENT: TodoApp [Main application container] -->
+    <div class="min-h-screen bg-background">
+        <!-- Header Section -->
+        <!-- @COMPONENT: Header [App title and theme toggle] -->
+        <header class="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+                <div class="flex h-16 items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check text-primary-foreground text-sm"></i>
+                            </div>
+                            <h1 class="text-xl font-serif font-semibold text-foreground">TodoList</h1>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button 
+                        data-event="click:toggleTheme"
+                        data-implementation="Toggle between light and dark themes"
+                        class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-10 w-10"
+                    >
+                        <i class="fas fa-sun text-foreground hover:text-accent-foreground transition-colors"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: Header -->
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-8">
+            <!-- @COMPONENT: TodoForm [Add new task form] -->
+            <div class="mb-8">
+                <div class="bg-card border border-border rounded-lg p-6 shadow-sm">
+                    <h2 class="text-lg font-serif font-medium text-card-foreground mb-4">Add New Task</h2>
+                    <form data-event="submit:handleAddTask" data-implementation="Add new task to the list" class="flex flex-col sm:flex-row gap-3">
+                        <div class="flex-1">
+                            <input
+                                type="text"
+                                placeholder="What needs to be done?"
+                                data-bind="newTaskText"
+                                data-mock="true"
+                                class="flex h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
+                                data-implementation="Input validation for empty tasks"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            data-event="click:addTask"
+                            data-implementation="Validate and add task"
+                            class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-6 py-2 font-mono"
+                        >
+                            <i class="fas fa-plus mr-2"></i>
+                            Add Task
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TodoForm -->
+
+            <!-- @COMPONENT: TaskStats [Task counter and completion status] -->
+            <div class="mb-6">
+                <div class="bg-muted rounded-lg p-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="flex items-center space-x-6">
+                            <div class="text-center">
+                                <div class="text-2xl font-serif font-semibold text-foreground" data-bind="totalTasks">5</div>
+                                <div class="text-sm text-muted-foreground font-mono">Total Tasks</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-serif font-semibold text-chart-2" data-bind="completedTasks">2</div>
+                                <div class="text-sm text-muted-foreground font-mono">Completed</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-serif font-semibold text-chart-3" data-bind="pendingTasks">3</div>
+                                <div class="text-sm text-muted-foreground font-mono">Pending</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div class="flex-1 max-w-xs">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-sm font-mono text-muted-foreground">Progress</span>
+                                <div class="flex-1 bg-border rounded-full h-2">
+                                    <div 
+                                        class="bg-chart-2 h-2 rounded-full transition-all duration-300 ease-in-out" 
+                                        style="width: 40%"
+                                        data-bind="progressPercentage"
+                                        data-implementation="Calculate percentage based on completed/total tasks"
+                                    ></div>
+                                </div>
+                                <span class="text-sm font-mono text-muted-foreground" data-bind="progressText">40%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TaskStats -->
+
+            <!-- @COMPONENT: TaskFilters [Filter controls] -->
+            <div class="mb-6">
+                <div class="flex flex-wrap gap-2">
+                    <button 
+                        data-event="click:filterAll"
+                        data-implementation="Show all tasks"
+                        class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 px-4 py-2 font-mono"
+                    >
+                        All
+                    </button>
+                    <button 
+                        data-event="click:filterActive"
+                        data-implementation="Show only pending tasks"
+                        class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 font-mono"
+                    >
+                        Active
+                    </button>
+                    <button 
+                        data-event="click:filterCompleted"
+                        data-implementation="Show only completed tasks"
+                        class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 font-mono"
+                    >
+                        Completed
+                    </button>
+                    
+                    <!-- Clear Completed Button -->
+                    <div class="ml-auto">
+                        <button 
+                            data-event="click:clearCompleted"
+                            data-implementation="Remove all completed tasks with confirmation"
+                            class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-destructive bg-background text-destructive hover:bg-destructive hover:text-destructive-foreground h-9 px-4 py-2 font-mono"
+                        >
+                            <i class="fas fa-trash-can mr-2"></i>
+                            Clear Completed
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TaskFilters -->
+
+            <!-- @COMPONENT: TaskList [List of all tasks] -->
+            <div class="space-y-3">
+                <!-- @MAP: tasks.map(task => ( -->
+                
+                <!-- Task Item 1 - Completed -->
+                <div class="bg-card border border-border rounded-lg p-4 shadow-sm transition-all duration-200 hover:shadow-md" data-mock="true">
+                    <div class="flex items-start space-x-3">
+                        <!-- Checkbox -->
+                        <button 
+                            data-event="click:toggleTask"
+                            data-implementation="Toggle task completion status"
+                            class="flex items-center justify-center w-5 h-5 rounded border-2 border-chart-2 bg-chart-2 mt-0.5 transition-colors hover:bg-chart-2/80"
+                        >
+                            <i class="fas fa-check text-white text-xs"></i>
+                        </button>
+                        
+                        <!-- Task Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="text-sm font-medium text-muted-foreground line-through" data-bind="task.text">
+                                Review quarterly reports
+                            </div>
+                            <div class="text-xs text-muted-foreground mt-1 font-mono">
+                                Completed • Created 2 days ago
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex items-center space-x-2">
+                            <button 
+                                data-event="click:editTask"
+                                data-implementation="Edit task inline"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-edit text-xs text-muted-foreground"></i>
+                            </button>
+                            <button 
+                                data-event="click:deleteTask"
+                                data-implementation="Delete task with confirmation"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-destructive hover:text-destructive-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-trash text-xs text-muted-foreground hover:text-destructive-foreground"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Item 2 - Active -->
+                <div class="bg-card border border-border rounded-lg p-4 shadow-sm transition-all duration-200 hover:shadow-md" data-mock="true">
+                    <div class="flex items-start space-x-3">
+                        <!-- Checkbox -->
+                        <button 
+                            data-event="click:toggleTask"
+                            data-implementation="Toggle task completion status"
+                            class="flex items-center justify-center w-5 h-5 rounded border-2 border-input bg-background mt-0.5 transition-colors hover:border-primary"
+                        >
+                        </button>
+                        
+                        <!-- Task Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="text-sm font-medium text-card-foreground" data-bind="task.text">
+                                Prepare presentation for client meeting
+                            </div>
+                            <div class="text-xs text-muted-foreground mt-1 font-mono">
+                                Pending • Created 1 day ago
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex items-center space-x-2">
+                            <button 
+                                data-event="click:editTask"
+                                data-implementation="Edit task inline"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-edit text-xs text-muted-foreground"></i>
+                            </button>
+                            <button 
+                                data-event="click:deleteTask"
+                                data-implementation="Delete task with confirmation"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-destructive hover:text-destructive-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-trash text-xs text-muted-foreground hover:text-destructive-foreground"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Item 3 - Active -->
+                <div class="bg-card border border-border rounded-lg p-4 shadow-sm transition-all duration-200 hover:shadow-md" data-mock="true">
+                    <div class="flex items-start space-x-3">
+                        <!-- Checkbox -->
+                        <button 
+                            data-event="click:toggleTask"
+                            data-implementation="Toggle task completion status"
+                            class="flex items-center justify-center w-5 h-5 rounded border-2 border-input bg-background mt-0.5 transition-colors hover:border-primary"
+                        >
+                        </button>
+                        
+                        <!-- Task Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="text-sm font-medium text-card-foreground" data-bind="task.text">
+                                Update website with new product information
+                            </div>
+                            <div class="text-xs text-muted-foreground mt-1 font-mono">
+                                Pending • Created today
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex items-center space-x-2">
+                            <button 
+                                data-event="click:editTask"
+                                data-implementation="Edit task inline"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-edit text-xs text-muted-foreground"></i>
+                            </button>
+                            <button 
+                                data-event="click:deleteTask"
+                                data-implementation="Delete task with confirmation"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-destructive hover:text-destructive-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-trash text-xs text-muted-foreground hover:text-destructive-foreground"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Item 4 - Completed -->
+                <div class="bg-card border border-border rounded-lg p-4 shadow-sm transition-all duration-200 hover:shadow-md" data-mock="true">
+                    <div class="flex items-start space-x-3">
+                        <!-- Checkbox -->
+                        <button 
+                            data-event="click:toggleTask"
+                            data-implementation="Toggle task completion status"
+                            class="flex items-center justify-center w-5 h-5 rounded border-2 border-chart-2 bg-chart-2 mt-0.5 transition-colors hover:bg-chart-2/80"
+                        >
+                            <i class="fas fa-check text-white text-xs"></i>
+                        </button>
+                        
+                        <!-- Task Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="text-sm font-medium text-muted-foreground line-through" data-bind="task.text">
+                                Set up development environment
+                            </div>
+                            <div class="text-xs text-muted-foreground mt-1 font-mono">
+                                Completed • Created 3 days ago
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex items-center space-x-2">
+                            <button 
+                                data-event="click:editTask"
+                                data-implementation="Edit task inline"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-edit text-xs text-muted-foreground"></i>
+                            </button>
+                            <button 
+                                data-event="click:deleteTask"
+                                data-implementation="Delete task with confirmation"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-destructive hover:text-destructive-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-trash text-xs text-muted-foreground hover:text-destructive-foreground"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Item 5 - Active with Priority -->
+                <div class="bg-card border border-border rounded-lg p-4 shadow-sm transition-all duration-200 hover:shadow-md border-l-4 border-l-chart-3" data-mock="true">
+                    <div class="flex items-start space-x-3">
+                        <!-- Checkbox -->
+                        <button 
+                            data-event="click:toggleTask"
+                            data-implementation="Toggle task completion status"
+                            class="flex items-center justify-center w-5 h-5 rounded border-2 border-input bg-background mt-0.5 transition-colors hover:border-primary"
+                        >
+                        </button>
+                        
+                        <!-- Task Content -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center space-x-2 mb-1">
+                                <div class="text-sm font-medium text-card-foreground" data-bind="task.text">
+                                    Fix critical bug in payment system
+                                </div>
+                                <span class="inline-flex items-center rounded-md bg-chart-3 px-2 py-1 text-xs font-medium text-chart-3 bg-opacity-10">
+                                    High Priority
+                                </span>
+                            </div>
+                            <div class="text-xs text-muted-foreground font-mono">
+                                Pending • Created 4 hours ago
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex items-center space-x-2">
+                            <button 
+                                data-event="click:editTask"
+                                data-implementation="Edit task inline"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-edit text-xs text-muted-foreground"></i>
+                            </button>
+                            <button 
+                                data-event="click:deleteTask"
+                                data-implementation="Delete task with confirmation"
+                                class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-destructive hover:text-destructive-foreground h-8 w-8"
+                            >
+                                <i class="fas fa-trash text-xs text-muted-foreground hover:text-destructive-foreground"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- @END_MAP )) -->
+
+                <!-- Empty State (hidden when tasks exist) -->
+                <div class="text-center py-12 hidden" data-implementation="Show when no tasks match current filter">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-muted rounded-full flex items-center justify-center">
+                        <i class="fas fa-clipboard-list text-2xl text-muted-foreground"></i>
+                    </div>
+                    <h3 class="text-lg font-serif font-medium text-foreground mb-2">No tasks found</h3>
+                    <p class="text-muted-foreground font-mono text-sm">
+                        Add your first task to get started!
+                    </p>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TaskList -->
+
+            <!-- @COMPONENT: BulkActions [Bulk operation controls] -->
+            <div class="mt-8 pt-6 border-t border-border">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center space-x-4">
+                        <button 
+                            data-event="click:selectAll"
+                            data-implementation="Select/deselect all visible tasks"
+                            class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 font-mono"
+                        >
+                            <i class="fas fa-check-double mr-2"></i>
+                            Select All
+                        </button>
+                        <button 
+                            data-event="click:markAllComplete"
+                            data-implementation="Mark all visible tasks as complete"
+                            class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 font-mono"
+                        >
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Complete All
+                        </button>
+                    </div>
+                    
+                    <div class="text-sm text-muted-foreground font-mono">
+                        <!-- @STATE: showKeyboardShortcuts:boolean = false -->
+                        Press <kbd class="px-1.5 py-0.5 text-xs bg-muted border border-border rounded">Ctrl+Enter</kbd> to add task
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: BulkActions -->
+        </main>
+
+        <!-- @COMPONENT: Footer [App footer with additional info] -->
+        <footer class="border-t border-border mt-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="text-sm text-muted-foreground font-mono">
+                        Built with React & Tailwind CSS
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button 
+                            data-event="click:exportTasks"
+                            data-implementation="Export tasks as JSON"
+                            class="text-sm text-muted-foreground hover:text-foreground transition-colors font-mono"
+                        >
+                            <i class="fas fa-download mr-1"></i>
+                            Export
+                        </button>
+                        <button 
+                            data-event="click:importTasks"
+                            data-implementation="Import tasks from JSON file"
+                            class="text-sm text-muted-foreground hover:text-foreground transition-colors font-mono"
+                        >
+                            <i class="fas fa-upload mr-1"></i>
+                            Import
+                        </button>
+                        <button 
+                            data-event="click:showKeyboardShortcuts"
+                            data-implementation="Show keyboard shortcuts modal"
+                            class="text-sm text-muted-foreground hover:text-foreground transition-colors font-mono"
+                        >
+                            <i class="fas fa-keyboard mr-1"></i>
+                            Shortcuts
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- @END_COMPONENT: Footer -->
+    </div>
+    <!-- @END_COMPONENT: TodoApp -->
+
+    <!-- @COMPONENT: ConfirmDialog [Reusable confirmation modal] -->
+    <div class="fixed inset-0 z-50 bg-background/80 backdrop-blur-sm hidden" data-implementation="Show/hide based on state">
+        <div class="fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border border-border bg-background p-6 shadow-lg duration-200 sm:rounded-lg">
+            <div class="flex flex-col space-y-2 text-center sm:text-left">
+                <h2 class="text-lg font-serif font-semibold">Confirm Action</h2>
+                <p class="text-sm text-muted-foreground font-mono">
+                    Are you sure you want to delete this task? This action cannot be undone.
+                </p>
+            </div>
+            <div class="flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2">
+                <button 
+                    data-event="click:cancelConfirm"
+                    data-implementation="Close confirmation dialog"
+                    class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 mt-2 sm:mt-0"
+                >
+                    Cancel
+                </button>
+                <button 
+                    data-event="click:confirmAction"
+                    data-implementation="Execute confirmed action"
+                    class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-destructive text-destructive-foreground hover:bg-destructive/90 h-10 px-4 py-2"
+                >
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ConfirmDialog -->
+
+    <script>
+        // TODO: Implement React application logic
+        // TODO: Local storage persistence
+        // TODO: Task CRUD operations
+        // TODO: Theme toggle functionality
+        // TODO: Keyboard shortcuts
+        // TODO: Form validation
+        // TODO: Filtering and search
+        // TODO: Bulk operations
+        // TODO: Import/export functionality
+        
+        (function() {
+            // Demo interactive behavior for mockup
+            // Note: This is for demonstration only, real implementation would be in React
+            
+            // Theme toggle demo
+            const themeToggle = document.querySelector('[data-event="click:toggleTheme"]');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    document.documentElement.classList.toggle('dark');
+                    const icon = this.querySelector('i');
+                    icon.className = document.documentElement.classList.contains('dark') 
+                        ? 'fas fa-moon text-foreground hover:text-accent-foreground transition-colors'
+                        : 'fas fa-sun text-foreground hover:text-accent-foreground transition-colors';
+                });
+            }
+
+            // Task toggle demo
+            const checkboxes = document.querySelectorAll('[data-event="click:toggleTask"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('click', function() {
+                    const taskCard = this.closest('.bg-card');
+                    const taskText = taskCard.querySelector('[data-bind="task.text"]');
+                    const isCompleted = this.classList.contains('bg-chart-2');
+                    
+                    if (isCompleted) {
+                        // Mark as incomplete
+                        this.className = 'flex items-center justify-center w-5 h-5 rounded border-2 border-input bg-background mt-0.5 transition-colors hover:border-primary';
+                        this.innerHTML = '';
+                        taskText.className = 'text-sm font-medium text-card-foreground';
+                    } else {
+                        // Mark as complete
+                        this.className = 'flex items-center justify-center w-5 h-5 rounded border-2 border-chart-2 bg-chart-2 mt-0.5 transition-colors hover:bg-chart-2/80';
+                        this.innerHTML = '<i class="fas fa-check text-white text-xs"></i>';
+                        taskText.className = 'text-sm font-medium text-muted-foreground line-through';
+                    }
+                });
+            });
+
+            // Filter buttons demo
+            const filterButtons = document.querySelectorAll('[data-event^="click:filter"]');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Reset all buttons to secondary style
+                    filterButtons.forEach(btn => {
+                        btn.className = 'inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 font-mono';
+                    });
+                    
+                    // Set active button to primary style
+                    this.className = 'inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 px-4 py-2 font-mono';
+                });
+            });
+
+            // Add task form demo (prevent actual submission)
+            const addForm = document.querySelector('[data-event="submit:handleAddTask"]');
+            if (addForm) {
+                addForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const input = this.querySelector('input');
+                    if (input.value.trim()) {
+                        input.value = '';
+                        // In real implementation, this would add a new task
+                        console.log('Task would be added');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
